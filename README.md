@@ -15,6 +15,8 @@
 | HW1 | http://swe642-hw1-chets.s3-website.us-east-2.amazonaws.com/ | Original static site (Home / CS Department / Survey as separate pages) |
 | HW2 (this repo) | http://swe642-hw2-2.s3-website.us-east-2.amazonaws.com/ | This assignment — single-page app version |
 
+**GitHub repository:** https://github.com/chetsp/swe642-hw2-2
+
 ### How to navigate from HW1 to HW2
 On the HW1 homepage, a link to HW2 has been added in two places:
 1. The pill navigation bar near the top of the page — labeled **"HW2 (Bootstrap/Ajax)"**.
