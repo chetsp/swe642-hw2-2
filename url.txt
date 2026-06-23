@@ -1,10 +1,13 @@
+SWE 642 – Assignment 2
+Student: Chetana Patel
+GMU ID: G-01583935
+========================================
+LIVE SITE (AWS S3):
+http://swe642-hw2-2.s3-website.us-east-2.amazonaws.com/
 
-HW1. http://swe642-hw1-chets.s3-website.us-east-2.amazonaws.com/	
+GITHUB REPOSITORY:
+https://github.com/chetsp/swe642-hw2-2
 
-Original static site (Home / CS Department / Survey as separate pages)
-
-HW2 nhttp://swe642-hw2-2.s3-website.us-east-2.amazonaws.com/
-
-This assignment — single-page app version
-
-Github: https://github.com/chetsp/swe642-hw2-2
+HW1 (PREVIOUS ASSIGNMENT):
+http://swe642-hw1-chets.s3-website.us-east-2.amazonaws.com/
+========================================
