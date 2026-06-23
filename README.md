@@ -8,6 +8,25 @@
 
 ---
 
+## Related Links
+
+| Assignment | Live Site | Notes |
+|---|---|---|
+| HW1 | http://swe642-hw1-chets.s3-website.us-east-2.amazonaws.com/ | Original static site (Home / CS Department / Survey as separate pages) |
+| HW2 (this repo) | http://swe642-hw2-2.s3-website.us-east-2.amazonaws.com/ | This assignment — single-page app version |
+
+### How to navigate from HW1 to HW2
+On the HW1 homepage, a link to HW2 has been added in two places:
+1. The pill navigation bar near the top of the page — labeled **"HW2 (Bootstrap/Ajax)"**.
+2. The **"Assignment Links"** card further down the page — labeled **"HW2 — Bootstrap, Cookies & Ajax Survey"**.
+
+Both links open this HW2 site in a new browser tab.
+
+### How to navigate within HW2
+Unlike HW1 (where each section is a separate HTML page), HW2 is a **single page** (`index.html`). Use the navbar at the top — **Home**, **CS Department**, **Campus Survey** — to swap the visible content via JavaScript; the URL does not change and the page does not reload.
+
+---
+
 ## Overview
 
 This assignment extends Homework 1 with **JavaScript**, **Bootstrap 5**, **cookies**, **event handling**, and **Ajax/JSON**. The site is a single page (`index.html`) where the Bootstrap navbar swaps visible content (Home / CS Department / Campus Survey) using JavaScript only — no full page reloads.
