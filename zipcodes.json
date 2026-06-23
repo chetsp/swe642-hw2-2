@@ -1,0 +1,33 @@
+{
+  "_meta": {
+    "student": "Chetana Patel",
+    "gNumber": "G-01583935",
+    "course": "SWE 642 - Software Engineering for the World Wide Web",
+    "file": "zipcodes.json",
+    "purpose": "HW2 - Server-side data file of valid zip/city/state combinations, fetched via Ajax (XMLHttpRequest) from app.js to populate the City/State fields on the Campus Survey form."
+  },
+  "zipcodes": [
+    { "zip": "22312", "city": "Alexandria", "state": "VA" },
+    { "zip": "22030", "city": "Fairfax",    "state": "VA" },
+    { "zip": "22301", "city": "Rockville",  "state": "MD" },
+    { "zip": "20148",  "city": "Ashburn",    "state": "VA" },
+    { "zip": "22032", "city": "Fairfax",    "state": "VA" },
+    { "zip": "22003", "city": "Annandale",  "state": "VA" },
+    { "zip": "22015", "city": "Burke",      "state": "VA" },
+    { "zip": "22150", "city": "Springfield","state": "VA" },
+    { "zip": "20190", "city": "Herndon",    "state": "VA" },
+    { "zip": "20191", "city": "Reston",     "state": "VA" },
+    { "zip": "20170", "city": "Herndon",    "state": "VA" },
+    { "zip": "22102", "city": "Vienna",     "state": "VA" },
+    { "zip": "22180", "city": "Vienna",     "state": "VA" },
+    { "zip": "22181", "city": "Vienna",     "state": "VA" },
+    { "zip": "20850", "city": "Rockville",  "state": "MD" },
+    { "zip": "20852", "city": "Rockville",  "state": "MD" },
+    { "zip": "20910", "city": "Silver Spring","state": "MD" },
+    { "zip": "20001", "city": "Washington", "state": "DC" },
+    { "zip": "20002", "city": "Washington", "state": "DC" },
+    { "zip": "22201", "city": "Arlington",  "state": "VA" },
+    { "zip": "22202", "city": "Arlington",  "state": "VA" },
+    { "zip": "22206", "city": "Arlington",  "state": "VA" }
+  ]
+}
