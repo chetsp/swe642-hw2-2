@@ -4,10 +4,7 @@
   G-Number : G-01583935
   Course   : SWE 642 – Software Engineering for the World Wide Web
   File     : error.html
-  Purpose  : HW2 – Custom 404 error page served by AWS S3.
-             Updated for the HW2 single-page layout: all quick
-             links now route back to index.html (the SPA), which
-             contains the Home / CS Department / Campus Survey tabs.
+  Purpose  : Custom 404 error page served by AWS S3
   ============================================================
 -->
 <!DOCTYPE html>
@@ -16,6 +13,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Page Not Found – Chetana Patel</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap"/>
   <style>
     :root {
@@ -199,15 +197,38 @@
       font-size: .84rem;
     }
     footer strong { color: var(--gmu-yellow); }
+
+    /* ── NAVBAR (medium-to-dark background, required by HW2) ── */
+    .navbar-gmu { background: #14241c !important; border-bottom: 3px solid var(--gmu-yellow); }
+    .navbar-gmu .nav-link { color: #e8e8e8 !important; font-weight: 600; }
+    .navbar-gmu .nav-link:hover, .navbar-gmu .nav-link.active {
+      background: var(--gmu-green) !important; color: #fff !important; border-radius: 4px;
+    }
+    .navbar-gmu .navbar-brand { color: var(--gmu-yellow) !important; font-weight: 800; font-family: 'DM Serif Display', serif; }
   </style>
 </head>
 <body>
 
-  <!-- GMU top bar -->
+  <!-- GMU top bar (last name shown here, required on every page) -->
   <div class="gmu-topbar">
     <span class="badge-gmu">GMU</span>
-    <span>George Mason University &mdash; Volgenau School of Engineering</span>
+    <span>George Mason University &mdash; Volgenau School of Engineering &mdash; SWE 642 HW1/HW2 (Patel)</span>
   </div>
+
+  <!-- Bootstrap Navbar: dark background, consistent with other pages -->
+  <nav class="navbar navbar-expand-lg navbar-gmu px-3">
+    <a class="navbar-brand" href="index.html">SWE 642</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="cs-department.html">CS Department</a></li>
+        <li class="nav-item"><a class="nav-link" href="survey.html">Campus Survey</a></li>
+      </ul>
+    </div>
+  </nav>
 
   <!-- Error content -->
   <div class="error-wrap">
@@ -224,7 +245,7 @@
 
     <div class="btn-group">
       <a href="index.html" class="btn-primary">← Back to Homepage</a>
-      <a href="index.html" class="btn-outline">CS Department / Survey</a>
+      <a href="cs-department.html" class="btn-outline">CS Department</a>
     </div>
 
     <!-- Quick links card -->
@@ -233,16 +254,16 @@
       <ul class="quick-links">
         <li>
           <a href="index.html">
-            <span class="icon">🏠</span> Home
+            <span class="icon">🏠</span> Student Homepage
           </a>
         </li>
         <li>
-          <a href="index.html">
+          <a href="cs-department.html">
             <span class="icon">🎓</span> CS Department Info
           </a>
         </li>
         <li>
-          <a href="index.html">
+          <a href="survey.html">
             <span class="icon">📋</span> Campus Survey Form
           </a>
         </li>
@@ -255,5 +276,6 @@
     <p>&copy; 2026 <strong>Chetana Patel</strong> &bull; George Mason University &bull; SWE 642 Web Application Development</p>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

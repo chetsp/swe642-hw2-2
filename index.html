@@ -4,280 +4,574 @@
   G-Number : G-01583935
   Course   : SWE 642 – Software Engineering for the World Wide Web
   File     : index.html
-  Purpose  : HW2 – Single-page app (Home / CS Department / Campus
-             Survey) with a Bootstrap navbar that swaps content via
-             JavaScript instead of full page reloads. The Campus
-             Survey tab hosts the cookie-based greeting banner,
-             average/maximum data computation, the onclick form
-             validation, and the Ajax-driven zip code lookup fields
-             (see app.js for the corresponding logic).
+  Purpose  : Part 1 – Student personal homepage
+             Built using W3.CSS template with GMU color scheme
   ============================================================
 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>SWE 642 HW2 - Patel</title>
-
+  <title>Chetana Patel</title>
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
   <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:wght@300;400;600&display=swap"/>
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap"/>
 
   <style>
     :root {
       --gmu-green:  #006633;
       --gmu-yellow: #FFCC33;
       --light-gray: #f2f4f3;
-      --red-req:    #c0392b;
-      --dark-bg:    #14241c;
+      --dark:       #0f1a14;
+      --card-bg:    #ffffff;
     }
-    body { font-family: 'Source Sans 3', sans-serif; background-color: var(--light-gray); color: #222; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--light-gray);
+      color: #1a2620;
+    }
+
+    /* ── h1 rule required by assignment ── */
     h1 { color: var(--gmu-green); }
 
-    .gmu-highlight { background: var(--gmu-yellow); color: var(--gmu-green); padding: 2px 8px; border-radius: 4px; font-weight: 600; }
-
-    .gmu-topbar { background: var(--gmu-green); color: #fff; padding: 9px 28px; display: flex; align-items: center; gap: 12px; }
-    .badge-gmu { background: var(--gmu-yellow); color: var(--gmu-green); font-weight: 800; padding: 4px 10px; border-radius: 4px; font-size: .85rem; }
-
-    .navbar-gmu { background: var(--dark-bg) !important; border-bottom: 3px solid var(--gmu-yellow); }
-    .navbar-gmu .nav-link { color: #e8e8e8 !important; font-weight: 600; }
-    .navbar-gmu .nav-link:hover, .navbar-gmu .nav-link.active { background: var(--gmu-green) !important; color: #fff !important; border-radius: 4px; }
-    .navbar-gmu .navbar-brand { color: var(--gmu-yellow) !important; font-weight: 800; font-family: 'Playfair Display', serif; }
-
-    .heading-box {
-      border: 5px solid var(--gmu-green);
-      box-shadow: 6px 6px 0 var(--gmu-yellow), 8px 8px 0 var(--gmu-green);
-      background: #fff; padding: 28px 36px; margin: 32px auto; max-width: 900px;
-      border-radius: 4px; text-align: center;
+    /* ── Custom reusable class ── */
+    .gmu-highlight {
+      background: var(--gmu-yellow);
+      color: var(--gmu-green);
+      padding: 1px 7px;
+      border-radius: 3px;
+      font-weight: 600;
     }
-    .heading-box h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 6px; }
-    .heading-box p { color: #555; font-size: .98rem; }
 
-    .form-card { background: #fff; border-radius: 10px; padding: 36px 40px; box-shadow: 0 2px 18px rgba(0,102,51,.10); border-top: 5px solid var(--gmu-green); margin-bottom: 40px; }
-    .form-section-title { color: var(--gmu-green); font-family: 'Playfair Display', serif; font-size: 1.2rem; border-bottom: 2px solid var(--gmu-yellow); padding-bottom: 8px; margin-top: 28px; margin-bottom: 18px; }
+    /* ── GMU TOP BAR ── */
+    .gmu-topbar {
+      background: var(--gmu-green);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 28px;
+      font-size: .88rem;
+      letter-spacing: .02em;
+    }
+    .gmu-topbar .badge-gmu {
+      background: var(--gmu-yellow);
+      color: var(--gmu-green);
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-size: .82rem;
+      letter-spacing: .04em;
+    }
 
-    .req-star { color: var(--red-req); font-weight: 700; margin-left: 2px; }
-    .req-legend { font-size: .88rem; color: var(--red-req); margin-bottom: 20px; }
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(140deg, var(--gmu-green) 0%, #002d17 100%);
+      color: #fff;
+      padding: 56px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    /* subtle diagonal stripe texture */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        -55deg,
+        transparent,
+        transparent 22px,
+        rgba(255,204,51,.05) 22px,
+        rgba(255,204,51,.05) 23px
+      );
+      pointer-events: none;
+    }
+    /* yellow accent arc */
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      border: 28px solid rgba(255,204,51,.15);
+      pointer-events: none;
+    }
 
-    .btn-gmu { background: var(--gmu-green); color: #fff; border: none; padding: 12px 40px; font-size: 1.05rem; font-weight: 700; border-radius: 8px; transition: background .2s, transform .15s; box-shadow: 0 4px 12px rgba(0,102,51,.3); }
-    .btn-gmu:hover { background: #004422; color: #fff; transform: translateY(-2px); }
-    .btn-reset { background: transparent; border: 2px solid var(--gmu-green); color: var(--gmu-green); padding: 12px 28px; border-radius: 8px; font-weight: 600; transition: background .2s; }
-    .btn-reset:hover { background: var(--gmu-green); color: #fff; }
+    .avatar-ring {
+      width: 144px; height: 144px;
+      border-radius: 50%;
+      border: 4px solid var(--gmu-yellow);
+      overflow: hidden;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 40px rgba(0,0,0,.45);
+      position: relative; z-index: 1;
+    }
+    .avatar-ring img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar-placeholder {
+      width: 100%; height: 100%;
+      background: #cde8d8;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 54px; color: var(--gmu-green);
+    }
 
-    .form-check-input:checked { background-color: var(--gmu-green); border-color: var(--gmu-green); }
-    .form-control:focus, .form-select:focus { border-color: var(--gmu-green); box-shadow: 0 0 0 .2rem rgba(0,102,51,.18); }
+    .hero-eyebrow {
+      font-size: .78rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gmu-yellow);
+      margin-bottom: 8px;
+      position: relative; z-index: 1;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      position: relative; z-index: 1;
+    }
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,.7);
+      max-width: 500px;
+      line-height: 1.6;
+      position: relative; z-index: 1;
+    }
+    .hero-tags {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+      position: relative; z-index: 1;
+    }
+    .hero-tag {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.18);
+      color: rgba(255,255,255,.88);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: .8rem;
+      font-weight: 500;
+    }
 
-    footer { background: var(--dark-bg); color: rgba(255,255,255,.8); text-align: center; padding: 20px; font-size: .88rem; }
+    /* ── PILL NAV ── */
+    .pill-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      background: var(--gmu-yellow);
+      padding: 12px 20px;
+      border-bottom: 3px solid var(--gmu-green);
+    }
+    .pill-nav a {
+      background: var(--gmu-green);
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .03em;
+      transition: background .18s;
+    }
+    .pill-nav a:hover { background: #004422; }
+
+    /* ── GRID LAYOUT ── */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 980px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+    @media(max-width: 660px) { .content-grid { grid-template-columns: 1fr; } }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 26px 28px;
+      box-shadow: 0 2px 16px rgba(0,102,51,.09);
+      border-top: 4px solid var(--gmu-green);
+    }
+    .card.full { grid-column: 1 / -1; }
+
+    .card h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: var(--gmu-green);
+      margin-bottom: 14px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--gmu-yellow);
+    }
+    .card p, .card li {
+      font-size: .95rem;
+      line-height: 1.72;
+      color: #3a4a40;
+    }
+    .card ul { padding-left: 18px; }
+    .card ul li { margin-bottom: 5px; }
+
+    /* ── SKILLS BARS ── */
+    .skill-row { margin-bottom: 11px; }
+    .skill-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: .83rem;
+      color: #556659;
+      margin-bottom: 4px;
+    }
+    .skill-bar {
+      background: #e8ede9;
+      border-radius: 999px;
+      height: 7px;
+    }
+    .skill-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gmu-green), #3baf72);
+    }
+
+    /* ── EXPERIENCE TIMELINE ── */
+    .exp-item { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #eef2ee; }
+    .exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+    .exp-role { font-weight: 600; font-size: .97rem; color: #1a2620; }
+    .exp-company { font-weight: 700; color: var(--gmu-green); font-size: .97rem; }
+    .exp-date {
+      font-size: .78rem;
+      background: #e8f5ee;
+      color: var(--gmu-green);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .exp-item ul { padding-left: 16px; margin-top: 6px; }
+    .exp-item ul li { font-size: .88rem; color: #4a5c4f; margin-bottom: 4px; line-height: 1.55; }
+
+    /* ── PROJECTS ── */
+    .project-item { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #eef2ee; }
+    .project-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .project-name { font-weight: 600; color: var(--gmu-green); font-size: .97rem; margin-bottom: 3px; }
+    .project-stack { font-size: .77rem; color: #7a8f80; font-style: italic; margin-bottom: 5px; }
+    .project-desc { font-size: .88rem; color: #4a5c4f; line-height: 1.58; }
+
+    /* ── CONTACT LIST ── */
+    .contact-list { list-style: none; padding: 0; }
+    .contact-list li {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 11px; font-size: .93rem; color: #3a4a40;
+    }
+    .contact-icon {
+      width: 30px; height: 30px;
+      background: var(--gmu-yellow);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; flex-shrink: 0;
+    }
+    .contact-list a { color: var(--gmu-green); text-decoration: none; }
+    .contact-list a:hover { text-decoration: underline; }
+
+    /* ── TECH PILLS ── */
+    .tech-cloud { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tech-pill {
+      background: #e8f5ee;
+      color: var(--gmu-green);
+      border: 1px solid #b8ddc8;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: .8rem;
+      font-weight: 500;
+    }
+
+    /* ── DEPT LINKS ── */
+    .dept-links { display: flex; flex-direction: column; gap: 10px; }
+    .dept-btn {
+      display: block;
+      background: var(--gmu-green);
+      color: #fff;
+      text-decoration: none;
+      padding: 13px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .93rem;
+      transition: background .18s, transform .14s;
+    }
+    .dept-btn:hover { background: #004422; transform: translateX(4px); color: #fff; }
+    .dept-btn span { float: right; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--gmu-green);
+      color: rgba(255,255,255,.75);
+      text-align: center;
+      padding: 20px 16px;
+      font-size: .86rem;
+      margin-top: 40px;
+    }
+    /* ── BOOTSTRAP NAVBAR (medium-to-dark background, required by HW2) ── */
+    .navbar-gmu { background: #14241c !important; border-bottom: 3px solid var(--gmu-yellow); }
+    .navbar-gmu .nav-link { color: #e8e8e8 !important; font-weight: 600; }
+    .navbar-gmu .nav-link:hover, .navbar-gmu .nav-link.active {
+      background: var(--gmu-green) !important; color: #fff !important; border-radius: 4px;
+    }
+    .navbar-gmu .navbar-brand { color: var(--gmu-yellow) !important; font-weight: 800; font-family: 'DM Serif Display', serif; }
+
     footer strong { color: var(--gmu-yellow); }
-
-    .field-error { color: var(--red-req); font-size: .85rem; margin-top: 4px; }
-    .zip-status { font-size: .85rem; margin-top: 4px; }
-    .zip-ok { color: var(--gmu-green); font-weight: 600; }
-    .zip-bad { color: var(--red-req); font-weight: 600; }
-    .greeting-banner { background: #fff8e1; border: 1px solid var(--gmu-yellow); border-radius: 8px; padding: 14px 18px; margin-bottom: 20px; font-size: 1.05rem; }
-    .greeting-banner a { color: var(--gmu-green); font-weight: 600; text-decoration: underline; cursor: pointer; }
-    .tab-pane-section { display: none; }
-    .tab-pane-section.active-section { display: block; }
-    .course-table th { background: var(--gmu-green); color: #fff; }
   </style>
 </head>
 <body>
 
+  <!-- ===== GMU Top Bar: University branding strip (last name shown here, required on every page) ===== -->
   <div class="gmu-topbar">
     <span class="badge-gmu">GMU</span>
-    <span>George Mason University &mdash; Department of Computer Science &mdash; SWE 642 HW2 (Patel)</span>
+    <span>George Mason University &mdash; Volgenau School of Engineering &mdash; SWE 642 HW1/HW2 (Patel)</span>
   </div>
 
+  <!-- ===== Bootstrap Navbar: required component with dark background; swaps page on click ===== -->
   <nav class="navbar navbar-expand-lg navbar-gmu px-3">
-    <a class="navbar-brand" href="#" data-tab="home">SWE 642</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+    <a class="navbar-brand" href="index.html">SWE 642</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+      aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="mainNav">
-      <ul class="navbar-nav ms-auto" id="navTabs">
-        <li class="nav-item"><a class="nav-link active" href="#" data-tab="home">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="#" data-tab="department">CS Department</a></li>
-        <li class="nav-item"><a class="nav-link" href="#" data-tab="survey">Campus Survey</a></li>
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="cs-department.html">CS Department</a></li>
+        <li class="nav-item"><a class="nav-link" href="survey.html">Campus Survey</a></li>
       </ul>
     </div>
   </nav>
 
-  <section id="tab-home" class="tab-pane-section active-section">
-    <div class="heading-box">
-      <h1>Welcome to SWE 642 - HW2</h1>
-      <p>JavaScript, Bootstrap, Cookies &amp; Ajax demonstration</p>
+  <!-- ===== Profile Section: Profile photo, name, and tagline ===== -->
+  <section class="hero">
+    <div class="avatar-ring">
+      <img src="photo.jpg" alt="Chetana Patel profile photo"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'; console.log('photo.jpg not found — check filename and location')"/>
+      <div class="avatar-placeholder" style="display:none;">👩‍💻</div>
     </div>
-    <div class="container" style="max-width:900px;">
-      <div class="form-card">
-        <h2 class="form-section-title">About this Site</h2>
-        <p>This single page demonstrates a Bootstrap navigation bar that swaps page content dynamically with
-          JavaScript, a cookie-based greeting on the Campus Survey form, client-side average/maximum computation,
-          full event-driven form validation, and an Ajax call that looks up city/state from a JSON file based on
-          a typed zip code.</p>
-        <p>Use the navigation bar above to switch between <strong>Home</strong>, <strong>CS Department</strong>,
-          and the <strong>Campus Survey</strong> &mdash; the content area changes without the browser reloading
-          the page.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="tab-department" class="tab-pane-section">
-    <div class="heading-box">
-      <h1>Department of Computer Science</h1>
-      <p>George Mason University &bull; Volgenau School of Engineering &bull; Fairfax, Virginia</p>
-    </div>
-    <div class="container" style="max-width:900px;">
-      <div class="form-card">
-        <p>The <span class="gmu-highlight">Department of Computer Science</span> at George Mason University is
-          one of the largest and most diverse CS departments in the United States. Faculty conduct research
-          spanning artificial intelligence, cybersecurity, bioinformatics, and high-performance computing.</p>
-        <p class="mt-3">Located in the Northern Virginia technology corridor, GMU CS students have access to
-          internships, industry collaborations, and cutting-edge research facilities, serving over 2,000
-          undergraduate and graduate students.</p>
-
-        <h2 class="form-section-title">MS Degree Programs</h2>
-        <table class="table table-striped course-table">
-          <thead><tr><th>Program</th><th>Sample Required Courses</th></tr></thead>
-          <tbody>
-            <tr><td>MS Computer Science</td><td>CS 583, CS 584, CS 530</td></tr>
-            <tr><td>MS Software Engineering</td><td>SWE 619, SWE 621, SWE 642</td></tr>
-            <tr><td>MS Information Security</td><td>ISA 562, ISA 656, ISA 673</td></tr>
-          </tbody>
-        </table>
-        <p class="mb-0">We'd love to hear about your experience! Use the <strong>Campus Survey</strong> tab to
-          share your feedback.</p>
-      </div>
+    <p class="hero-eyebrow">SWE 642 &bull; Web Application Development</p>
+    <h1>Chetana Patel</h1>
+    <p class="hero-sub">
+      Graduate Student &mdash; MS Computer Science (Machine Learning) at George Mason University.<br/>
+      Senior Software Engineer with 8+ years building distributed systems, HPC frameworks, and cloud-native solutions.
+    </p>
+    <div class="hero-tags">
+      <span class="hero-tag">Python &amp; Go</span>
+      <span class="hero-tag">Distributed Systems</span>
+      <span class="hero-tag">Machine Learning</span>
+      <span class="hero-tag">AWS &amp; GCP</span>
+      <span class="hero-tag">Kafka &amp; Microservices</span>
     </div>
   </section>
 
-  <section id="tab-survey" class="tab-pane-section">
-    <div class="heading-box">
-      <h1>CS Department Campus Survey</h1>
-      <p>Thank you for visiting George Mason University! Please share your feedback below.</p>
+  <!-- ===== Navigation Pills: Quick jump links to page sections below ===== -->
+  <nav class="pill-nav" aria-label="Page sections">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- ===== Main Content Grid: Cards layout using CSS grid ===== -->
+  <main class="content-grid">
+
+    <!-- Card: About Me bio -->
+    <div class="card" id="about">
+      <h2>About Me</h2>
+      <p>Hi! I'm <strong>Chetana Patel</strong>, a graduate student in the <span class="gmu-highlight">MS Computer Science</span> program (Machine Learning concentration) at George Mason University, expected to graduate in 2027. I also serve as a Graduate Grader for CS 530, where I design assignments, grade coursework, and mentor students on algorithms and complexity analysis.</p>
+      <br/>
+      <p>Prior to GMU, I spent 8 years as a Software Engineer at <strong>Bank of America</strong>, where I built high-performance distributed systems processing millions of financial calculations daily. I'm currently interning at <strong>Tesla</strong> this summer, architecting secure and reliable software solutions for cross-functional engineering teams. I'm passionate about turning complex engineering challenges into elegant, scalable systems.</p>
     </div>
 
-    <div class="container" style="max-width:900px;">
-      <div class="form-card">
+    <!-- Card: Contact and social links -->
+    <div class="card" id="contact">
+      <h2>Contact &amp; Links</h2>
+      <ul class="contact-list">
+        <li><span class="contact-icon">✉</span><a href="mailto:cpatel9@gmu.edu">cpatel9@gmu.edu</a></li>
+        <li><span class="contact-icon">🔗</span><a href="https://www.linkedin.com/in/cschetanapatel/" target="_blank">LinkedIn Profile</a></li>
+        <li><span class="contact-icon">💻</span><a href="https://github.com/chetsp" target="_blank">GitHub Profile</a></li>
+        <li><span class="contact-icon">📍</span>Fairfax, Virginia</li>
+        <li><span class="contact-icon">🎓</span>GMU Graduate Grader — CS 530</li>
+      </ul>
+    </div>
 
-        <div id="greetingBanner" class="greeting-banner"></div>
+    <!-- Card: Full-width professional experience timeline -->
+    <div class="card full" id="experience">
+      <h2>Professional Experience</h2>
 
-        <p class="req-legend">Fields marked with <span class="req-star">*</span> are required.</p>
-
-        <form id="surveyForm" autocomplete="on" novalidate>
-
-          <h2 class="form-section-title">Personal Information</h2>
-          <div class="row g-3">
-
-            <div class="col-md-6">
-              <label for="username" class="form-label">Name <span class="req-star">*</span></label>
-              <input type="text" id="username" name="username" class="form-control" placeholder="e.g. Jane Smith" autocomplete="name" required/>
-              <div class="field-error" id="err-username"></div>
-            </div>
-
-            <div class="col-md-6">
-              <label for="surveyDate" class="form-label">Date of Survey <span class="req-star">*</span></label>
-              <input type="date" id="surveyDate" name="surveyDate" class="form-control" required/>
-            </div>
-
-            <div class="col-12">
-              <label for="streetAddress" class="form-label">Street Address <span class="req-star">*</span></label>
-              <input type="text" id="streetAddress" name="streetAddress" class="form-control" placeholder="e.g. 4400 University Drive" autocomplete="street-address" required/>
-              <div class="field-error" id="err-streetAddress"></div>
-            </div>
-
-            <div class="col-md-3">
-              <label for="zip" class="form-label">ZIP Code <span class="req-star">*</span></label>
-              <input type="text" id="zip" name="zip" class="form-control" placeholder="e.g. 22030" autocomplete="postal-code" required/>
-              <div class="zip-status" id="zipStatus"></div>
-              <div class="field-error" id="err-zip"></div>
-            </div>
-
-            <div class="col-md-5">
-              <label class="form-label d-block">City</label>
-              <span id="city" class="form-control-plaintext border rounded px-2 bg-light d-inline-block w-100">&nbsp;</span>
-            </div>
-
-            <div class="col-md-4">
-              <label class="form-label d-block">State</label>
-              <span id="state" class="form-control-plaintext border rounded px-2 bg-light d-inline-block w-100">&nbsp;</span>
-            </div>
-
-            <div class="col-md-6">
-              <label for="telephone" class="form-label">Telephone Number <span class="req-star">*</span></label>
-              <input type="tel" id="telephone" name="telephone" class="form-control" placeholder="e.g. (703) 555-0100" autocomplete="tel" required/>
-              <div class="field-error" id="err-telephone"></div>
-            </div>
-
-            <div class="col-md-6">
-              <label for="email" class="form-label">Email Address <span class="req-star">*</span></label>
-              <input type="email" id="email" name="email" class="form-control" placeholder="e.g. student@example.com" autocomplete="email" required/>
-              <div class="field-error" id="err-email"></div>
-            </div>
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">Tesla</div>
+            <div class="exp-role">Software Engineering Intern <em style="font-size:.8rem; color:#7a8f80;">(current)</em></div>
           </div>
+          <span class="exp-date">Summer 2026</span>
+        </div>
+        <ul>
+          <li>Currently collaborating with cross-functional teams to architect robust, secure, and reliable software solutions leveraging enterprise engineering best practices.</li>
+          <li>Mastered internal workflows and development tools within the first week to begin contributing to core codebases immediately.</li>
+        </ul>
+      </div>
 
-          <h2 class="form-section-title">Survey Data</h2>
-          <div class="row g-3">
-            <div class="col-12">
-              <label for="dataField" class="form-label">
-                Data &mdash; enter exactly 10 comma separated numbers (1-100) <span class="req-star">*</span>
-              </label>
-              <input type="text" id="dataField" name="dataField" class="form-control"
-                placeholder="e.g. 10,20,30,40,50,60,70,80,90,100" required/>
-              <div class="field-error" id="err-dataField"></div>
-            </div>
-            <div class="col-md-6">
-              <label for="average" class="form-label">Average</label>
-              <input type="text" id="average" class="form-control" readonly/>
-            </div>
-            <div class="col-md-6">
-              <label for="maximum" class="form-label">Maximum</label>
-              <input type="text" id="maximum" class="form-control" readonly/>
-            </div>
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">George Mason University</div>
+            <div class="exp-role">Graduate Grader — CS 530</div>
           </div>
+          <span class="exp-date">Spring 2026</span>
+        </div>
+        <ul>
+          <li>Designed comprehensive homework assignments and interactive class exercises; attended all lectures for real-time student support.</li>
+          <li>Conducted weekly office hours mentoring students on mathematical proofs, complexity analysis, and algorithmic structures.</li>
+        </ul>
+      </div>
 
-          <h2 class="form-section-title">What Did You Like Most? <small class="text-muted" style="font-size:.8rem;">(select at least two)</small></h2>
-          <div class="row g-2">
-            <div class="col-6 col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox" id="chkStudents" name="liked" value="students"/><label class="form-check-label" for="chkStudents">Students</label></div></div>
-            <div class="col-6 col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox" id="chkLocation" name="liked" value="location"/><label class="form-check-label" for="chkLocation">Location</label></div></div>
-            <div class="col-6 col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox" id="chkCampus" name="liked" value="campus"/><label class="form-check-label" for="chkCampus">Campus</label></div></div>
-            <div class="col-6 col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox" id="chkAtmosphere" name="liked" value="atmosphere"/><label class="form-check-label" for="chkAtmosphere">Atmosphere</label></div></div>
-            <div class="col-6 col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox" id="chkDorm" name="liked" value="dormRooms"/><label class="form-check-label" for="chkDorm">Dorm Rooms</label></div></div>
-            <div class="col-6 col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox" id="chkSports" name="liked" value="sports"/><label class="form-check-label" for="chkSports">Sports</label></div></div>
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">Bank of America</div>
+            <div class="exp-role">Senior Software Engineer</div>
           </div>
-          <div class="field-error" id="err-liked"></div>
+          <span class="exp-date">2022 – 2025</span>
+        </div>
+        <ul>
+          <li>Designed a distributed Python-based HPC framework across Linux clusters processing 15M+ calculations/day, cutting runtime by <strong>66%</strong>.</li>
+          <li>Redesigned a real-time event-driven microservices system processing 10M+ financial contracts/day, reducing margin call delivery time by <strong>6 hours</strong>.</li>
+          <li>Built a scalable Kafka-based event streaming service to replace legacy messaging, delivering <strong>85% faster performance</strong> and saving <strong>$800K</strong> in annual infrastructure costs.</li>
+          <li>Implemented AWS &amp; GCP cloud solutions with Docker-based CI/CD pipelines, accelerating deployments by <strong>40%</strong>.</li>
+          <li>Built a distributed task scheduling system in Go + Python, improving task throughput by <strong>~52%</strong>.</li>
+        </ul>
+      </div>
 
-          <h2 class="form-section-title">How Did You Become Interested in GMU? <span class="req-star">*</span></h2>
-          <div class="row g-2">
-            <div class="col-6 col-md-3"><div class="form-check"><input class="form-check-input" type="radio" id="rdFriends" name="heardFrom" value="friends"/><label class="form-check-label" for="rdFriends">Friends</label></div></div>
-            <div class="col-6 col-md-3"><div class="form-check"><input class="form-check-input" type="radio" id="rdTV" name="heardFrom" value="television"/><label class="form-check-label" for="rdTV">Television</label></div></div>
-            <div class="col-6 col-md-3"><div class="form-check"><input class="form-check-input" type="radio" id="rdInternet" name="heardFrom" value="internet"/><label class="form-check-label" for="rdInternet">Internet</label></div></div>
-            <div class="col-6 col-md-3"><div class="form-check"><input class="form-check-input" type="radio" id="rdOther" name="heardFrom" value="other"/><label class="form-check-label" for="rdOther">Other</label></div></div>
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">Bank of America</div>
+            <div class="exp-role">Software Engineer I &amp; II</div>
           </div>
-          <div class="field-error" id="err-heardFrom"></div>
-
-          <h2 class="form-section-title">Additional Comments</h2>
-          <div class="mb-3">
-            <textarea id="comments" name="comments" class="form-control" rows="4" placeholder="Any other thoughts about your campus visit..."></textarea>
-          </div>
-
-          <hr class="my-4"/>
-          <div class="d-flex gap-3 flex-wrap">
-            <button type="button" id="submitBtn" class="btn-gmu">Submit Survey</button>
-            <button type="reset" id="resetBtn" class="btn-reset">Reset Form</button>
-          </div>
-        </form>
+          <span class="exp-date">2017 – 2022</span>
+        </div>
+        <ul>
+          <li>Built a custom Python interpreter using <code>concurrent.futures</code> to process 1M+ call logs in under 10 seconds, reducing manual effort by <strong>72%</strong>.</li>
+          <li>Designed a Python multiprocessing framework for API load testing of 3,000+ API calls, saving ~<strong>450 engineering hours</strong>.</li>
+          <li>Developed real-time monitoring dashboards in Java + Grafana, reducing system downtime by <strong>70%</strong>.</li>
+        </ul>
       </div>
     </div>
-  </section>
+
+    <!-- Card: Technical skills with progress bars and tech pills -->
+    <div class="card" id="skills">
+      <h2>Technical Skills</h2>
+
+      <div class="skill-row">
+        <div class="skill-label"><span>Python / Go / Java</span><span>95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label"><span>Distributed Systems / Kafka</span><span>92%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label"><span>AWS / GCP / Docker / Kubernetes</span><span>88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label"><span>Machine Learning / PyTorch / TensorFlow</span><span>82%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label"><span>SQL / NoSQL / PostgreSQL / MongoDB</span><span>85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label"><span>HTML / CSS / Web Development</span><span>78%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+      </div>
+
+      <br/>
+      <p style="font-size:.83rem; color:#7a8f80; margin-bottom:10px;">Full stack</p>
+      <div class="tech-cloud">
+        <span class="tech-pill">Flask</span><span class="tech-pill">Django</span>
+        <span class="tech-pill">FastAPI</span><span class="tech-pill">REST</span>
+        <span class="tech-pill">gRPC</span><span class="tech-pill">Spark</span>
+        <span class="tech-pill">NumPy</span><span class="tech-pill">Pandas</span>
+        <span class="tech-pill">Scikit-Learn</span><span class="tech-pill">PyTest</span>
+        <span class="tech-pill">Git</span><span class="tech-pill">GitHub Actions</span>
+        <span class="tech-pill">Linux</span><span class="tech-pill">C/C++</span>
+      </div>
+    </div>
+
+    <!-- Card: Research and engineering projects -->
+    <div class="card" id="projects">
+      <h2>Projects</h2>
+
+      <div class="project-item">
+        <div class="project-name">LLM-Based Code Evaluation Benchmark</div>
+        <div class="project-stack">Python, GPT-4o, Claude Opus, Gemini Pro, HumanEval-X</div>
+        <p class="project-desc">Automated evaluation pipeline benchmarking state-of-the-art LLMs across correctness, readability, and efficiency. Chain-of-Thought prompting improved correctness by <strong>14.6%</strong> and reduced runtime by over <strong>100×</strong> (1.2s → 0.01s).</p>
+      </div>
+
+      <div class="project-item">
+        <div class="project-name">Distributed Real-Time Video Analytics Pipeline</div>
+        <div class="project-stack">Kafka, Spark, PyTorch, AWS S3 / Redshift</div>
+        <p class="project-desc">Scalable system processing multiple concurrent camera streams with PyTorch inference workers integrated into Kafka–Spark pipelines, delivering structured traffic analytics to AWS S3/Redshift.</p>
+      </div>
+
+      <div class="project-item">
+        <div class="project-name">Predictive Financial Compliance Engine</div>
+        <div class="project-stack">Python, Pandas, Scikit-Learn, REST API</div>
+        <p class="project-desc">ML-driven system flagging suspicious transactions with <strong>92% accuracy</strong>, deployed via REST API for real-time monitoring, cutting manual reviews by <strong>60%</strong>.</p>
+      </div>
+    </div>
+
+    <!-- Card: Full-width education history -->
+    <div class="card full" id="education">
+      <h2>Education</h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+        <div>
+          <p><strong style="color:var(--gmu-green);">George Mason University</strong> &mdash; Fairfax, VA</p>
+          <p>MS in Computer Science &mdash; <em>Machine Learning Concentration</em></p>
+          <p style="font-size:.85rem; color:#7a8f80;">Expected May 2027</p>
+          <p style="font-size:.88rem; margin-top:6px; color:#4a5c4f;">Current role: Graduate Grader, CS 530 &mdash; Algorithm Design &amp; Analysis</p>
+        </div>
+        <div>
+          <p><strong style="color:var(--gmu-green);">Veermata Jijabai Technological Institute</strong> &mdash; Mumbai, India</p>
+          <p>BTech in Computer Engineering</p>
+          <p style="font-size:.85rem; color:#7a8f80;">Graduated 2017</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card: Assignment navigation links (required by assignment) -->
+    <div class="card full">
+      <h2>Assignment Links</h2>
+      <div class="dept-links">
+        <a class="dept-btn" href="cs-department.html">CS Department Information Page <span>→</span></a>
+        <a class="dept-btn" href="survey.html">CS Department Campus Survey Form <span>→</span></a>
+      </div>
+    </div>
+
+  </main>
 
   <footer>
-    <p>&copy; 2026 <strong>George Mason University</strong> &bull; Department of Computer Science &bull; Fairfax, VA 22030</p>
-    <p>SWE 642 - HW2 &bull; Chetana Patel</p>
+    <p>&copy; 2026 <strong>Chetana Patel</strong> &bull; George Mason University &bull; SWE 642 Web Application Development</p>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="app.js"></script>
 </body>
 </html>
